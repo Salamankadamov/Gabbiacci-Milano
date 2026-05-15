@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabbiacci Milano — Premium Erkaklar Kiyimi | Urganch</title>
+<meta name="description" content="Gabbiacci Milano — Urganchdagi premium erkaklar kiyim do'koni. Italyan va Evropa uslubi, yuqori sifat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--gold2:#e8c97a;--black:#080808;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;--white:#ffffff;--offwhite:#f2ede6;--gray:#aaaaaa;--lgray:#555555}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:76px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent}
+#navbar.scrolled{background:rgba(8,8,8,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;letter-spacing:.12em;color:var(--white);text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.nav-brand span{font-size:9px;letter-spacing:.3em;color:var(--gold);font-family:'Outfit',sans-serif;font-weight:300;margin-top:3px;text-transform:uppercase}
+.nav-center{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-center a{color:rgba(255,255,255,.7);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:.25s;position:relative;padding-bottom:2px}
+.nav-center a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:.3s}
+.nav-center a:hover{color:var(--white)}.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-wrap{display:flex;gap:4px}
+.lb{background:none;border:none;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.08em;cursor:pointer;font-family:'Outfit',sans-serif;padding:4px 7px;transition:.2s;border-bottom:1px solid transparent}
+.lb:hover,.lb.on{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-call{background:var(--gold);color:var(--black);padding:10px 22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s;font-family:'Outfit',sans-serif}
+.nav-call:hover{background:var(--gold2)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:1px;background:var(--white);transition:.3s}
+.mobile-nav{display:none;position:fixed;inset:0;background:rgba(8,8,8,.99);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:var(--white);text-decoration:none;font-family:'Playfair Display',serif;font-size:28px;font-weight:400;letter-spacing:.05em;transition:.25s}
+.mobile-nav a:hover{color:var(--gold)}
+.mnav-close{position:absolute;top:24px;right:32px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer}
+.mnav-phone{margin-top:16px;color:var(--gold);text-decoration:none;font-size:15px}
+
+/* HERO SLIDER */
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center top}
+.slide.active{opacity:1}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.3) 55%,rgba(8,8,8,.6) 100%)}
+.s1{background-image:url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1600&q=85')}
+.s2{background-image:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=1600&q=85')}
+.s3{background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85')}
+.s4{background-image:url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=85')}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 80px;max-width:800px}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.hero-line{width:48px;height:1px;background:var(--gold)}
+.hero-eyebrow-text{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:300}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,6.5vw,88px);font-weight:400;line-height:1.05;margin-bottom:28px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.65);font-weight:300;line-height:1.75;max-width:460px;margin-bottom:44px;letter-spacing:.02em}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-g{background:var(--gold);color:var(--black);padding:16px 40px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s;font-family:'Outfit',sans-serif;border:none;cursor:pointer;display:inline-block}
+.btn-g:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--white);padding:16px 40px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;font-weight:400;border:1px solid rgba(255,255,255,.35);transition:.25s;font-family:'Outfit',sans-serif;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-dots{position:absolute;bottom:36px;left:80px;z-index:3;display:flex;gap:10px}
+.dot{width:28px;height:2px;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+.dot.on{background:var(--gold);width:52px}
+.hero-socials{position:absolute;right:40px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:20px;align-items:center}
+.hero-socials::before{content:'';width:1px;height:48px;background:rgba(255,255,255,.2);margin-bottom:4px}
+.hero-socials a{color:rgba(255,255,255,.4);text-decoration:none;font-size:11px;letter-spacing:.15em;text-transform:uppercase;writing-mode:vertical-rl;transition:.2s}
+.hero-socials a:hover{color:var(--gold)}
+
+/* STATS */
+.stats{background:var(--dark2);border-top:1px solid rgba(201,168,76,.12);border-bottom:1px solid rgba(201,168,76,.12)}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:36px 0;text-align:center;border-right:1px solid rgba(255,255,255,.05)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold);font-weight:400;display:block;line-height:1}
+.stat-l{font-size:11px;color:var(--gray);letter-spacing:.2em;text-transform:uppercase;margin-top:8px;display:block;font-weight:300}
+
+/* SECTIONS */
+section{padding:100px 48px}
+.wrap{max-width:1200px;margin:0 auto}
+.sec-badge{display:inline-flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-badge-line{width:32px;height:1px;background:var(--gold)}
+.sec-badge-text{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,54px);font-weight:400;line-height:1.15;margin-bottom:18px;color:var(--white)}
+.gold-div{width:56px;height:1px;background:var(--gold);margin:24px 0}
+
+/* PRODUCTS */
+#products{background:var(--dark);padding:100px 0}
+.pw{max-width:1400px;margin:0 auto;padding:0 48px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.04)}
+.pc{background:var(--dark);overflow:hidden;cursor:pointer}
+.pc-iw{overflow:hidden;aspect-ratio:3/4;position:relative}
+.pc-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .6s ease;filter:brightness(.82)}
+.pc:hover .pc-img{transform:scale(1.07);filter:brightness(.6)}
+.pc-ov{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(8,8,8,.92));display:flex;align-items:flex-end;padding:24px;opacity:0;transition:.4s}
+.pc:hover .pc-ov{opacity:1}
+.pc-body{padding:22px 24px;background:var(--dark)}
+.pc-cat{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:400}
+.pc-name{font-family:'Playfair Display',serif;font-size:19px;color:var(--white);margin-bottom:16px;font-weight:400}
+.pc-btn{background:none;border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:10px 0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Outfit',sans-serif;width:100%;transition:.25s;font-weight:400}
+.pc-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+
+/* ABOUT */
+#about{background:var(--black)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;margin-top:60px}
+.aiw{position:relative}
+.ai{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:brightness(.85)}
+.af-frame{position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:1px solid rgba(201,168,76,.22);pointer-events:none}
+.as{position:absolute;bottom:-24px;right:-24px;background:var(--gold);padding:28px 32px;text-align:center}
+.as-n{font-family:'Playfair Display',serif;font-size:36px;color:var(--black);font-weight:400;display:block;line-height:1}
+.as-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--black);margin-top:4px;display:block;font-weight:500}
+.at p{font-size:15px;color:var(--gray);line-height:1.85;font-weight:300;margin-bottom:20px}
+.aff{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.aff-item{border-left:1px solid var(--gold);padding:4px 0 4px 16px}
+.aff-t{font-size:13px;color:var(--white);font-weight:500;margin-bottom:4px;letter-spacing:.04em}
+.aff-d{font-size:12px;color:var(--lgray);font-weight:300;line-height:1.5}
+
+/* REVIEWS */
+#reviews{background:var(--dark2)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);margin-top:56px}
+.rc{background:var(--dark2);padding:44px 36px;position:relative;overflow:hidden}
+.rc::before{content:'"';position:absolute;top:-10px;right:20px;font-family:'Playfair Display',serif;font-size:120px;color:rgba(201,168,76,.07);line-height:1;pointer-events:none}
+.rc-stars{color:var(--gold);font-size:13px;margin-bottom:20px;letter-spacing:3px}
+.rc-text{font-family:'Playfair Display',serif;font-size:17px;color:rgba(255,255,255,.8);line-height:1.65;font-style:italic;margin-bottom:24px}
+.rc-auth{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.rc-city{font-size:11px;color:var(--lgray);margin-top:3px}
+
+/* CONTACT */
+#contact{background:var(--black)}
+.cg{display:grid;grid-template-columns:5fr 7fr;gap:80px;margin-top:60px;align-items:start}
+.ci-block{margin-bottom:32px}
+.ci-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;font-weight:400}
+.ci-val{font-size:15px;color:var(--white);font-weight:300;line-height:1.65}
+.ci-val a{color:var(--white);text-decoration:none;transition:.2s}
+.ci-val a:hover{color:var(--gold)}
+.ci-div{width:100%;height:1px;background:rgba(255,255,255,.06);margin:28px 0}
+.ig-btn{display:inline-flex;align-items:center;gap:12px;background:var(--dark2);border:1px solid rgba(201,168,76,.2);padding:14px 24px;color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.25s;margin-top:4px}
+.ig-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.cform{background:var(--dark);border:1px solid rgba(255,255,255,.06);padding:48px}
+.fg{margin-bottom:24px}
+.fg label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--lgray);margin-bottom:10px;font-weight:400}
+.fg input,.fg textarea{width:100%;background:var(--dark2);border:1px solid rgba(255,255,255,.08);color:var(--white);padding:14px 18px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;outline:none;transition:.25s;resize:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--lgray)}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.03)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fmsg{padding:14px 18px;font-size:13px;margin-top:14px;display:none;font-weight:400}
+.fmsg.ok{background:rgba(201,168,76,.08);border-left:3px solid var(--gold);color:var(--gold);display:block}
+.fmsg.err{background:rgba(220,50,50,.08);border-left:3px solid #dc3232;color:#e88;display:block}
+
+/* MAP */
+.map-wrap{position:relative}
+.map-wrap iframe{display:block;width:100%;height:380px;border:none;filter:grayscale(.85) brightness(.7)}
+.map-ov{position:absolute;top:20px;left:20px;background:var(--black);border:1px solid rgba(201,168,76,.2);padding:20px 24px;max-width:220px}
+.map-ov-t{font-family:'Playfair Display',serif;font-size:16px;color:var(--white);margin-bottom:6px}
+.map-ov-a{font-size:12px;color:var(--gray);line-height:1.5}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.1);padding:70px 48px 32px}
+.fg-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:80px;margin-bottom:60px}
+.fb-brand{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);font-weight:400;letter-spacing:.08em;margin-bottom:4px;display:block}
+.fb-sub{font-size:9px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;font-weight:300;display:block;margin-bottom:18px}
+.fb-desc{font-size:13px;color:var(--lgray);line-height:1.8;font-weight:300;max-width:240px}
+.fcol h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:20px;font-weight:400}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.fcol a{color:var(--lgray);text-decoration:none;font-size:13px;font-weight:300;transition:.2s}
+.fcol a:hover{color:var(--gold)}
+.fb-bot{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.05);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fb-copy{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.04em}
+.fb-ig{font-size:11px;color:var(--gold);text-decoration:none;letter-spacing:.08em}
+.fb-ig:hover{color:var(--gold2)}
+
+/* STICKY */
+.sticky{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.stbtn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:none;cursor:pointer;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:.25s}
+.stbtn:hover{transform:scale(1.1)}
+.st-call{background:var(--gold)}
+.st-ig{background:linear-gradient(135deg,#405DE6,#5851DB,#833AB4,#C13584,#E1306C,#FD1D1D,#F77737,#FCAF45)}
+
+/* LANG */
+[data-lang]{display:none}
+.lang-uz [data-lang="uz"]{display:block}
+.lang-ru [data-lang="ru"]{display:block}
+.lang-en [data-lang="en"]{display:block}
+span[data-lang]{display:none}
+.lang-uz span[data-lang="uz"]{display:inline}
+.lang-ru span[data-lang="ru"]{display:inline}
+.lang-en span[data-lang="en"]{display:inline}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .ag{grid-template-columns:1fr;gap:60px}
+  .as{right:0;bottom:-16px}
+  .cg{grid-template-columns:1fr}
+  .fg-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  #navbar{padding:0 24px;height:68px}
+  .nav-center,.nav-call{display:none}
+  .hamburger{display:flex}
+  .hero-content{padding:0 32px}
+  .hero-dots{left:32px}
+  .hero-socials{display:none}
+  section{padding:72px 24px}
+  .pw{padding:0 24px}
+  .rg{grid-template-columns:1fr}
+  .cform{padding:32px 24px}
+  .frow{grid-template-columns:1fr}
+  .fg-grid{grid-template-columns:1fr}
+  footer{padding:56px 24px 28px}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3){border-top:1px solid rgba(255,255,255,.05)}
+  .aff{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-title{font-size:40px}
+  .hero-btns{flex-direction:column}
+  .btn-g,.btn-ghost{width:100%;text-align:center}
+}
+</style>
+</head>
+<body class="lang-uz">
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">GABBIACCI <span>Milano · Urganch</span></a>
+  <ul class="nav-center">
+    <li><a href="#products"><span data-lang="uz">Kolleksiya</span><span data-lang="ru">Коллекция</span><span data-lang="en">Collection</span></a></li>
+    <li><a href="#about"><span data-lang="uz">Biz haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">About</span></a></li>
+    <li><a href="#reviews"><span data-lang="uz">Sharhlar</span><span data-lang="ru">Отзывы</span><span data-lang="en">Reviews</span></a></li>
+    <li><a href="#contact"><span data-lang="uz">Aloqa</span><span data-lang="ru">Контакты</span><span data-lang="en">Contact</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lb on" onclick="setLang('uz')">UZ</button>
+      <button class="lb" onclick="setLang('ru')">RU</button>
+      <button class="lb" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="tel:+998970902323" class="nav-call">📞 +998 97 090-23-23</a>
+    <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mnav-close" onclick="closeMenu()">✕</button>
+  <a href="#products" onclick="closeMenu()"><span data-lang="uz">Kolleksiya</span><span data-lang="ru">Коллекция</span><span data-lang="en">Collection</span></a>
+  <a href="#about" onclick="closeMenu()"><span data-lang="uz">Biz haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">About</span></a>
+  <a href="#reviews" onclick="closeMenu()"><span data-lang="uz">Sharhlar</span><span data-lang="ru">Отзывы</span><span data-lang="en">Reviews</span></a>
+  <a href="#contact" onclick="closeMenu()"><span data-lang="uz">Aloqa</span><span data-lang="ru">Контакты</span><span data-lang="en">Contact</span></a>
+  <a href="tel:+998970902323" class="mnav-phone">+998 (97) 090-23-23</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-slides">
+    <div class="slide s1 active"></div>
+    <div class="slide s2"></div>
+    <div class="slide s3"></div>
+    <div class="slide s4"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <span class="hero-eyebrow-text">Gabbiacci Milano — Urganch, Uzbekistan</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-lang="uz">Siz uchun<br><em>mukammal</em><br>uslub</span>
+      <span data-lang="ru">Совершенный<br><em>стиль</em><br>для вас</span>
+      <span data-lang="en">The perfect<br><em>style</em><br>for you</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang="uz">Italiya va Evropaning eng zamonaviy erkaklar kiyimi — endi Urganchda. Premium sifat, qulay narxda.</span>
+      <span data-lang="ru">Самая современная европейская мужская одежда — теперь в Ургенче. Премиум качество по доступным ценам.</span>
+      <span data-lang="en">The finest European menswear — now in Urgench. Premium quality at accessible prices.</span>
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-g"><span data-lang="uz">Kolleksiyani ko'rish</span><span data-lang="ru">Смотреть коллекцию</span><span data-lang="en">View Collection</span></a>
+      <a href="tel:+998970902323" class="btn-ghost"><span data-lang="uz">📞 Qo'ng'iroq qiling</span><span data-lang="ru">📞 Позвонить</span><span data-lang="en">📞 Call Now</span></a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="dot on" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+    <div class="dot" onclick="goSlide(3)"></div>
+  </div>
+  <div class="hero-socials">
+    <a href="https://www.instagram.com/xorazm.gabbiacci" target="_blank">Instagram</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-n">6+</span><span class="stat-l"><span data-lang="uz">Yillik tajriba</span><span data-lang="ru">Лет опыта</span><span data-lang="en">Years exp.</span></span></div>
+    <div class="stat"><span class="stat-n">500+</span><span class="stat-l"><span data-lang="uz">Mamnun mijozlar</span><span data-lang="ru">Довольных клиентов</span><span data-lang="en">Happy clients</span></span></div>
+    <div class="stat"><span class="stat-n">100+</span><span class="stat-l"><span data-lang="uz">Kiyim modellari</span><span data-lang="ru">Моделей одежды</span><span data-lang="en">Clothing models</span></span></div>
+    <div class="stat"><span class="stat-n">⭐5.0</span><span class="stat-l"><span data-lang="uz">Mijozlar bahosi</span><span data-lang="ru">Рейтинг</span><span data-lang="en">Rating</span></span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="pw">
+    <div class="ph">
+      <div>
+        <div class="sec-badge"><div class="sec-badge-line"></div><span class="sec-badge-text">Collection</span></div>
+        <h2 class="sec-title"><span data-lang="uz">Bizning mahsulotlar</span><span data-lang="ru">Наши продукты</span><span data-lang="en">Our collection</span></h2>
+        <div class="gold-div"></div>
+      </div>
+      <a href="#contact" class="btn-ghost"><span data-lang="uz">Hammasi haqida so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Enquire all</span></a>
+    </div>
+    <div class="pgrid">
+      <div class="pc">
+        <div class="pc-iw">
+          <img class="pc-img" src="https://images.unsplash.com/photo-1619091038989-4fd25d94dac7?w=600&q=80" alt="Kostyum">
+          <div class="pc-ov"><button class="btn-g" onclick="prefill('Kostyum / Milano Collection')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-cat"><span data-lang="uz">Klassik kostyum</span><span data-lang="ru">Классический костюм</span><span data-lang="en">Classic Suit</span></p>
+          <h3 class="pc-name">Milano Collection</h3>
+          <button class="pc-btn" onclick="prefill('Kostyum Milano Collection')"><span data-lang="uz">Mavjudligini so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Ask availability</span></button>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-iw">
+          <img class="pc-img" src="https://images.unsplash.com/photo-1602810316498-ab67cf68c8e1?w=600&q=80" alt="Ko'ylak">
+          <div class="pc-ov"><button class="btn-g" onclick="prefill('Ko\'ylak / Gabbiacci Essentials')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-cat"><span data-lang="uz">Premium ko'ylak</span><span data-lang="ru">Премиум рубашка</span><span data-lang="en">Premium Shirt</span></p>
+          <h3 class="pc-name">Gabbiacci Essentials</h3>
+          <button class="pc-btn" onclick="prefill('Ko\'ylak Gabbiacci Essentials')"><span data-lang="uz">Mavjudligini so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Ask availability</span></button>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-iw">
+          <img class="pc-img" src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80" alt="Kurtka">
+          <div class="pc-ov"><button class="btn-g" onclick="prefill('Kurtka / Urban Luxury')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-cat"><span data-lang="uz">Evropa kurtkasi</span><span data-lang="ru">Европейская куртка</span><span data-lang="en">European Jacket</span></p>
+          <h3 class="pc-name">Urban Luxury</h3>
+          <button class="pc-btn" onclick="prefill('Kurtka Urban Luxury')"><span data-lang="uz">Mavjudligini so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Ask availability</span></button>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-iw">
+          <img class="pc-img" src="https://images.unsplash.com/photo-1622519407650-3df9883f76a5?w=600&q=80" alt="Aksessuarlar">
+          <div class="pc-ov"><button class="btn-g" onclick="prefill('Aksessuarlar / Signature Line')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-cat"><span data-lang="uz">Aksessuarlar</span><span data-lang="ru">Аксессуары</span><span data-lang="en">Accessories</span></p>
+          <h3 class="pc-name">Signature Line</h3>
+          <button class="pc-btn" onclick="prefill('Aksessuarlar Signature Line')"><span data-lang="uz">Mavjudligini so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Ask availability</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-badge"><div class="sec-badge-line"></div><span class="sec-badge-text"><span data-lang="uz">Biz haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">Our story</span></span></div>
+    <div class="ag">
+      <div class="aiw">
+        <div class="af-frame"></div>
+        <img class="ai" src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&q=80" alt="Gabbiacci Milano">
+        <div class="as"><span class="as-n">2019</span><span class="as-l"><span data-lang="uz">dan buyon</span><span data-lang="ru">с года</span><span data-lang="en">since</span></span></div>
+      </div>
+      <div>
+        <h2 class="sec-title">
+          <span data-lang="uz">Urganchning eng<br><em style="font-style:italic;color:var(--gold)">premium</em> do'koni</span>
+          <span data-lang="ru">Самый<br><em style="font-style:italic;color:var(--gold)">премиальный</em> магазин Ургенча</span>
+          <span data-lang="en">Urgench's finest<br><em style="font-style:italic;color:var(--gold)">premium</em> store</span>
+        </h2>
+        <div class="gold-div"></div>
+        <div class="at">
+          <p><span data-lang="uz">Gabbiacci Milano 2019-yildan beri Urganchda erkaklar uchun Italiya va Evropa kiyim brendlarini taqdim etib kelmoqda. Har bir mijozimiz o'ziga xos uslubga loyiq deb hisoblaymiz.</span><span data-lang="ru">Gabbiacci Milano с 2019 года представляет в Ургенче итальянские и европейские бренды мужской одежды. Мы считаем, что каждый клиент заслуживает уникального стиля.</span><span data-lang="en">Since 2019, Gabbiacci Milano has been bringing Italian and European menswear to Urgench. We believe every client deserves a unique style.</span></p>
+          <p><span data-lang="uz">To'y, biznes va kundalik hayot uchun — bizda har bir holat uchun mukammal kiyim mavjud. Sizni shaxsan kutib olamiz.</span><span data-lang="ru">Для свадьбы, бизнеса и повседневной жизни — у нас есть идеальная одежда для любого случая.</span><span data-lang="en">For weddings, business and everyday — we have the perfect outfit for every occasion. We welcome you personally.</span></p>
+        </div>
+        <div class="aff">
+          <div class="aff-item"><div class="aff-t"><span data-lang="uz">Italiya sifati</span><span data-lang="ru">Итальянское качество</span><span data-lang="en">Italian quality</span></div><div class="aff-d"><span data-lang="uz">Faqat taniqli brendlar</span><span data-lang="ru">Только известные бренды</span><span data-lang="en">Only renowned brands</span></div></div>
+          <div class="aff-item"><div class="aff-t"><span data-lang="uz">Shaxsiy maslahat</span><span data-lang="ru">Личная консультация</span><span data-lang="en">Personal advice</span></div><div class="aff-d"><span data-lang="uz">Har bir mijozga alohida</span><span data-lang="ru">Для каждого клиента отдельно</span><span data-lang="en">Individual for each client</span></div></div>
+          <div class="aff-item"><div class="aff-t"><span data-lang="uz">Yangi kolleksiyalar</span><span data-lang="ru">Новые коллекции</span><span data-lang="en">New collections</span></div><div class="aff-d"><span data-lang="uz">Har mavsum yangilanadi</span><span data-lang="ru">Обновляются каждый сезон</span><span data-lang="en">Updated every season</span></div></div>
+          <div class="aff-item"><div class="aff-t"><span data-lang="uz">Qulay narxlar</span><span data-lang="ru">Доступные цены</span><span data-lang="en">Accessible prices</span></div><div class="aff-d"><span data-lang="uz">Premium uslub hamma uchun</span><span data-lang="ru">Премиум стиль для всех</span><span data-lang="en">Premium style for everyone</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-badge"><div class="sec-badge-line"></div><span class="sec-badge-text"><span data-lang="uz">Mijozlar fikri</span><span data-lang="ru">Отзывы</span><span data-lang="en">Reviews</span></span></div>
+    <h2 class="sec-title"><span data-lang="uz">Ular nima deyishdi</span><span data-lang="ru">Что говорят клиенты</span><span data-lang="en">What clients say</span></h2>
+    <div class="rg">
+      <div class="rc">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text"><span data-lang="uz">"To'yim uchun kostyum olganman — hammaning ko'zi qoldi. Gabbiaccida xizmat va sifat boshqacha darajada."</span><span data-lang="ru">"Взял костюм на свадьбу — все были в восторге. Сервис и качество в Gabbiacci на другом уровне."</span><span data-lang="en">"Got a suit for my wedding — everyone was amazed. Service and quality at Gabbiacci is on another level."</span></p>
+        <div class="rc-auth">Sardor Toshmatov</div><div class="rc-city">Urganch</div>
+      </div>
+      <div class="rc">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text"><span data-lang="uz">"Biznes uchun kiyim izlayotgan edim. Gabbiaccida juda keng tanlov va professional maslahat — boshqalarga o'xshamas."</span><span data-lang="ru">"Искал одежду для бизнеса. В Gabbiacci огромный выбор и профессиональные советы — не как у других."</span><span data-lang="en">"Was looking for business attire. Gabbiacci has an enormous selection and professional advice — unlike others."</span></p>
+        <div class="rc-auth">Jasur Mamatov</div><div class="rc-city">Xorazm viloyati</div>
+      </div>
+      <div class="rc">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text"><span data-lang="uz">"Erkaklar uchun bunday do'kon Urganchda yo'q edi. Endi faqat Gabbiacciga boraman. Sifat va uslub ajoyib!"</span><span data-lang="ru">"Такого магазина для мужчин в Ургенче не было. Теперь хожу только в Gabbiacci. Качество и стиль отличные!"</span><span data-lang="en">"There was no such men's store in Urgench. Now I only go to Gabbiacci. Quality and style are amazing!"</span></p>
+        <div class="rc-auth">Akbar Nazarov</div><div class="rc-city">Urganch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-badge"><div class="sec-badge-line"></div><span class="sec-badge-text"><span data-lang="uz">Aloqa</span><span data-lang="ru">Контакты</span><span data-lang="en">Contact</span></span></div>
+    <h2 class="sec-title"><span data-lang="uz">Bizga yozing yoki keling</span><span data-lang="ru">Напишите или приходите</span><span data-lang="en">Write or come visit us</span></h2>
+    <div class="gold-div"></div>
+    <div class="cg">
+      <div>
+        <div class="ci-block">
+          <span class="ci-label"><span data-lang="uz">Telefon</span><span data-lang="ru">Телефон</span><span data-lang="en">Phone</span></span>
+          <div class="ci-val"><a href="tel:+998970902323">+998 (97) 090-23-23</a></div>
+        </div>
+        <div class="ci-div"></div>
+        <div class="ci-block">
+          <span class="ci-label"><span data-lang="uz">Ish vaqti</span><span data-lang="ru">Часы работы</span><span data-lang="en">Working hours</span></span>
+          <div class="ci-val"><span data-lang="uz">Du – Shan: 09:00 – 20:00<br>Yakshanba: 10:00 – 18:00</span><span data-lang="ru">Пн – Сб: 09:00 – 20:00<br>Вс: 10:00 – 18:00</span><span data-lang="en">Mon – Sat: 09:00 – 20:00<br>Sun: 10:00 – 18:00</span></div>
+        </div>
+        <div class="ci-div"></div>
+        <a href="https://www.instagram.com/xorazm.gabbiacci" target="_blank" class="ig-btn">📸 @xorazm.gabbiacci</a>
+      </div>
+      <div class="cform">
+        <div class="frow">
+          <div class="fg">
+            <label><span data-lang="uz">Ismingiz</span><span data-lang="ru">Ваше имя</span><span data-lang="en">Your name</span></label>
+            <input type="text" id="fn" placeholder="Sardor T.">
+          </div>
+          <div class="fg">
+            <label><span data-lang="uz">Telefon</span><span data-lang="ru">Телефон</span><span data-lang="en">Phone</span></label>
+            <input type="tel" id="fp" placeholder="+998 97 000-00-00">
+          </div>
+        </div>
+        <div class="fg">
+          <label><span data-lang="uz">Xabar / So'rov</span><span data-lang="ru">Сообщение</span><span data-lang="en">Message</span></label>
+          <textarea id="fm" rows="5" placeholder="..."></textarea>
+        </div>
+        <button class="btn-g" onclick="sendTG()" id="sbtn" style="width:100%;text-align:center;font-size:13px;letter-spacing:.12em">
+          <span data-lang="uz">SO'ROV YUBORISH →</span><span data-lang="ru">ОТПРАВИТЬ ЗАПРОС →</span><span data-lang="en">SEND REQUEST →</span>
+        </button>
+        <div class="fmsg" id="fmsg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+
+  <a 
+    href="https://maps.google.com/?q=HJ66+WV6+Urganch"
+    target="_blank"
+    style="display:block;position:relative;text-decoration:none;"
+  >
+
+    <img
+      src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1400&q=80"
+      alt="Map"
+      style="
+        width:100%;
+        height:380px;
+        object-fit:cover;
+        display:block;
+        filter:brightness(.65);
+      "
+    >
+
+    <div class="map-ov">
+
+      <div class="map-ov-t">
+        Gabbiacci Milano
+      </div>
+
+      <div class="map-ov-a">
+        📍 Google Maps orqali ochish →
+      </div>
+
+    </div>
+
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div>
+      <span class="fb-brand">GABBIACCI</span>
+      <span class="fb-sub">Milano · Urganch</span>
+      <p class="fb-desc"><span data-lang="uz">Urganchdagi premium erkaklar kiyim do'koni. Italiya va Evropa uslubi, yuqori sifat va do'stona xizmat.</span><span data-lang="ru">Премиальный магазин мужской одежды в Ургенче. Итальянский и европейский стиль, высокое качество.</span><span data-lang="en">Premium men's clothing store in Urgench. Italian and European style, high quality and friendly service.</span></p>
+    </div>
+    <div class="fcol">
+      <h4><span data-lang="uz">Sahifalar</span><span data-lang="ru">Страницы</span><span data-lang="en">Pages</span></h4>
+      <ul>
+        <li><a href="#products"><span data-lang="uz">Kolleksiya</span><span data-lang="ru">Коллекция</span><span data-lang="en">Collection</span></a></li>
+        <li><a href="#about"><span data-lang="uz">Biz haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">About</span></a></li>
+        <li><a href="#reviews"><span data-lang="uz">Sharhlar</span><span data-lang="ru">Отзывы</span><span data-lang="en">Reviews</span></a></li>
+        <li><a href="#contact"><span data-lang="uz">Aloqa</span><span data-lang="ru">Контакты</span><span data-lang="en">Contact</span></a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4><span data-lang="uz">Aloqa</span><span data-lang="ru">Контакты</span><span data-lang="en">Contact</span></h4>
+      <ul>
+        <li><a href="tel:+998970902323">+998 (97) 090-23-23</a></li>
+        <li><a href="https://www.instagram.com/xorazm.gabbiacci" target="_blank">@xorazm.gabbiacci</a></li>
+        <li><a href="https://maps.google.com/?q=HJ66+WV6+Urganch" target="_blank"><span data-lang="uz">Xaritada ko'rish</span><span data-lang="ru">Смотреть на карте</span><span data-lang="en">View on map</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <span class="fb-copy">© 2025 Gabbiacci Milano. Urganch, Uzbekistan.</span>
+    <a href="https://www.instagram.com/xorazm.gabbiacci" target="_blank" class="fb-ig">📸 @xorazm.gabbiacci</a>
+  </div>
+</footer>
+
+<!-- STICKY BUTTONS -->
+<div class="sticky">
+  <a href="tel:+998970902323" class="stbtn st-call" title="Call now">📞</a>
+  <a href="https://www.instagram.com/xorazm.gabbiacci" target="_blank" class="stbtn st-ig" title="Instagram">📸</a>
+</div>
+
+<script>
+async function sendTG(){
+
+  var n = document.getElementById('fn').value.trim();
+  var p = document.getElementById('fp').value.trim();
+  var m = document.getElementById('fm').value.trim();
+
+  var msg = document.getElementById('fmsg');
+  var btn = document.getElementById('sbtn');
+
+  if(!n || !p){
+
+    msg.textContent =
+      "Iltimos ism va telefon kiriting.";
+
+    msg.className = 'fmsg err';
+
+    return;
+  }
+
+  btn.disabled = true;
+
+  btn.innerHTML = "YUBORILMOQDA...";
+
+
+
+  const BOT_TOKEN =
+  "8782314690:AAH5rQLEaBcuslT52IdVUI9veaWpLZ80dmI";
+
+
+
+  const CHAT_ID =
+  "8782314690";
+
+
+
+  const text =
+
+`🆕 Yangi xabar GABBIACCI MILANO
+
+👤 Ism: ${n}
+
+📞 Telefon: ${p}
+
+💬 Xabar: ${m || "—"}
+
+⏰ ${new Date().toUTCString()}
+`;
+
+
+
+  try{
+
+    const response = await fetch(
+
+      https://api.telegram.org/bot${BOT_TOKEN}/sendMessage,
+
+      {
+
+        method:'POST',
+
+        headers:{
+          'Content-Type':'application/json'
+        },
+
+        body: JSON.stringify({
+
+          chat_id: CHAT_ID,
+
+          text: text
+
+        })
+
+      }
+
+    );
+
+
+
+    const data = await response.json();
+
+
+
+    if(data.ok){
+
+      msg.textContent =
+        "✅ Xabar yuborildi!";
+
+      msg.className = 'fmsg ok';
+
+
+
+      document.getElementById('fn').value='';
+
+      document.getElementById('fp').value='';
+
+      document.getElementById('fm').value='';
+
+    }
+
+    else{
+
+      msg.textContent =
+        "❌ Telegram xatosi!";
+
+      msg.className = 'fmsg err';
+
+    }
+
+  }
+
+  catch(err){
+
+    msg.textContent =
+      "❌ Server xatosi!";
+
+    msg.className = 'fmsg err';
+
+  }
+
+
+
+  btn.disabled = false;
+
+  btn.innerHTML = "SO'ROV YUBORISH →";
+
+}
+</script>
+</body>
+</html>
