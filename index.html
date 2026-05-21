@@ -16,16 +16,16 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
 
 /* NAV */
 #navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:76px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent}
-#navbar.scrolled{background:rgba(8,8,8,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15)}
+#navbar.scrolled{background:rgba(8,8,8,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(246, 239, 239, 0.15)}
 .nav-brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;letter-spacing:.12em;color:var(--white);text-decoration:none;display:flex;flex-direction:column;line-height:1}
 .nav-brand span{font-size:9px;letter-spacing:.3em;color:var(--gold);font-family:'Outfit',sans-serif;font-weight:300;margin-top:3px;text-transform:uppercase}
 .nav-center{display:flex;gap:36px;list-style:none;align-items:center}
-.nav-center a{color:rgba(255,255,255,.7);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:.25s;position:relative;padding-bottom:2px}
+.nav-center a{color:rgba(255, 255, 255, 0.937);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:.25s;position:relative;padding-bottom:2px}
 .nav-center a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:.3s}
 .nav-center a:hover{color:var(--white)}.nav-center a:hover::after{width:100%}
 .nav-right{display:flex;align-items:center;gap:16px}
 .lang-wrap{display:flex;gap:4px}
-.lb{background:none;border:none;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.08em;cursor:pointer;font-family:'Outfit',sans-serif;padding:4px 7px;transition:.2s;border-bottom:1px solid transparent}
+.lb{background:none;border:none;color:white;font-size:11px;letter-spacing:.08em;cursor:pointer;font-family:'Outfit',sans-serif;padding:4px 7px;transition:.2s;border-bottom:1px solid transparent}
 .lb:hover,.lb.on{color:var(--gold);border-bottom-color:var(--gold)}
 .nav-call{background:var(--gold);color:var(--black);padding:10px 22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s;font-family:'Outfit',sans-serif}
 .nav-call:hover{background:var(--gold2)}
@@ -44,10 +44,10 @@ body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center top}
 .slide.active{opacity:1}
 .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.3) 55%,rgba(8,8,8,.6) 100%)}
-.s1{background-image:url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1600&q=85')}
-.s2{background-image:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=1600&q=85')}
-.s3{background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85')}
-.s4{background-image:url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=85')}
+.s1{background-image:url('https://static.vecteezy.com/system/resources/thumbnails/048/991/692/small/fashion-portrait-of-male-in-vintage-suit-timeless-and-chic-modern-appearance-with-a-classic-fashion-touch-free-photo.jpg')}
+.s2{background-image:url('https://static1.squarespace.com/static/63fddda0c77a0c7d8a0666f5/t/6415b9064be8170d0f931de8/1679145226356/classic-menswear-tailors-man-for-today.jpg?format=1500w')}
+.s3{background-image:url('https://therake.com/media/blog/Editorial-Featured-Image_Vintage_Clothing.jpg')}
+.s4{background-image:url('https://static.wixstatic.com/media/8dacad_0d96aad2dfdf44e4aad4d32cac6f1116~mv2.png/v1/fill/w_568,h_378,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8dacad_0d96aad2dfdf44e4aad4d32cac6f1116~mv2.png')}
 .hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 80px;max-width:800px}
 .hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:24px}
 .hero-line{width:48px;height:1px;background:var(--gold)}
@@ -317,7 +317,7 @@ span[data-lang]{display:none}
     <div class="pgrid">
       <div class="pc">
         <div class="pc-iw">
-          <img class="pc-img" src="https://images.unsplash.com/photo-1619091038989-4fd25d94dac7?w=600&q=80" alt="Kostyum">
+          <img class="pc-img" src="https://i.pinimg.com/564x/b1/93/d1/b193d138bafb14fd0f4e7e060355ff1c.jpg" alt="Kostyum">
           <div class="pc-ov"><button class="btn-g" onclick="prefill('Kostyum / Milano Collection')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
         </div>
         <div class="pc-body">
@@ -343,14 +343,14 @@ span[data-lang]{display:none}
           <div class="pc-ov"><button class="btn-g" onclick="prefill('Kurtka / Urban Luxury')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
         </div>
         <div class="pc-body">
-          <p class="pc-cat"><span data-lang="uz">Evropa kurtkasi</span><span data-lang="ru">Европейская куртка</span><span data-lang="en">European Jacket</span></p>
+          <p class="pc-cat"><span data-lang="uz">kurtkasi</span><span data-lang="ru">куртка</span><span data-lang="en">Jacket</span></p>
           <h3 class="pc-name">Urban Luxury</h3>
           <button class="pc-btn" onclick="prefill('Kurtka Urban Luxury')"><span data-lang="uz">Mavjudligini so'rash</span><span data-lang="ru">Узнать о наличии</span><span data-lang="en">Ask availability</span></button>
         </div>
       </div>
       <div class="pc">
         <div class="pc-iw">
-          <img class="pc-img" src="https://images.unsplash.com/photo-1622519407650-3df9883f76a5?w=600&q=80" alt="Aksessuarlar">
+          <img class="pc-img" src="https://plus.unsplash.com/premium_photo-1661385963299-c08f8590a652?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWVucyUyMGFjY2Vzc29yaWVzfGVufDB8fDB8fHww" alt="Aksessuarlar">
           <div class="pc-ov"><button class="btn-g" onclick="prefill('Aksessuarlar / Signature Line')"><span data-lang="uz">So'rash</span><span data-lang="ru">Запрос</span><span data-lang="en">Enquire</span></button></div>
         </div>
         <div class="pc-body">
@@ -370,7 +370,7 @@ span[data-lang]{display:none}
     <div class="ag">
       <div class="aiw">
         <div class="af-frame"></div>
-        <img class="ai" src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&q=80" alt="Gabbiacci Milano">
+        <img class="ai" src="https://decadenceandvice.com/wp-content/uploads/2018/08/c96a737d8d0beb7920432bb34be230c7.jpg" alt="Gabbiacci Milano">
         <div class="as"><span class="as-n">2019</span><span class="as-l"><span data-lang="uz">dan buyon</span><span data-lang="ru">с года</span><span data-lang="en">since</span></span></div>
       </div>
       <div>
