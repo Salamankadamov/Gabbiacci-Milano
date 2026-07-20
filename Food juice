@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>JF Food and Juice</title>
+<style>
+  :root{
+    --navy: #0d1b2e;
+    --navy-deep: #070f1c;
+    --cream: #f3ecdd;
+    --cream-dim: #f3ecdd99;
+    --line: #f3ecdd33;
+    --card: #f3ecdd0d;
+    --card-hover: #f3ecdd1a;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html,body{
+    height:100%;
+    background: radial-gradient(120% 90% at 50% -10%, #16294a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color:var(--cream);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    overflow-x:hidden;
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 28px 22px 40px;
+  }
+
+  .lang-toggle{
+    align-self:flex-end;
+    display:flex;
+    background: var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    gap:2px;
+    margin-bottom: 30px;
+  }
+  .lang-btn{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    font-weight:600;
+    padding:8px 18px;
+    border-radius:999px;
+    border:none;
+    background:transparent;
+    color: var(--cream-dim);
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .lang-btn.active{
+    background: var(--cream);
+    color: var(--navy);
+  }
+
+  .top-icons{
+    display:flex;
+    gap:26px;
+    color: var(--cream-dim);
+    margin-bottom: 38px;
+    opacity:.6;
+  }
+  .top-icons svg{width:19px;height:19px;}
+
+  .divider{
+    width:64px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--cream), transparent);
+    margin: 0 0 34px;
+    opacity:.5;
+  }
+
+  .logo-badge{
+    width:132px;
+    height:132px;
+    border-radius:34px;
+    border:1.5px solid var(--cream);
+    background: var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom: 26px;
+    position:relative;
+    animation: rise .8s ease both;
+  }
+  .logo-badge::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:34px;
+    box-shadow: 0 0 34px 2px #f3ecdd22;
+    pointer-events:none;
+  }
+  .logo-mark{
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size:44px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--cream);
+    line-height:1;
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(14px) scale(.96); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  h1{
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-align:center;
+    margin-bottom:10px;
+    animation: rise .8s ease .05s both;
+  }
+  h1 .amp{ color: var(--cream); opacity:.55; font-style:italic; }
+
+  .tagline{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color: var(--cream-dim);
+    margin-bottom: 22px;
+    text-align:center;
+    animation: rise .8s ease .1s both;
+  }
+
+  .divider2{
+    width:38px;
+    height:1px;
+    background: var(--cream);
+    opacity:.4;
+    margin-bottom: 26px;
+  }
+
+  .thanks{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:15px;
+    color: var(--cream-dim);
+    text-align:center;
+    margin-bottom: 40px;
+    animation: rise .8s ease .15s both;
+  }
+
+  .card-stack{
+    width:100%;
+    max-width: 420px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding: 18px 18px;
+    background: var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    text-decoration:none;
+    color:var(--cream);
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    animation: rise .8s ease .2s both;
+  }
+  .card:active{ transform: scale(.98); background: var(--card-hover); }
+
+  .card-icon{
+    width:44px;
+    height:44px;
+    min-width:44px;
+    border-radius:12px;
+    background: var(--navy);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .card-icon svg{ width:20px; height:20px; }
+
+  .card-text{ flex:1; }
+  .card-title{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:16.5px;
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  .card-sub{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12.5px;
+    color: var(--cream-dim);
+  }
+  .card-arrow{
+    color: var(--cream-dim);
+    font-size:18px;
+  }
+
+  .footer{
+    margin-top:48px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color: var(--cream-dim);
+    opacity:.45;
+    text-align:center;
+  }
+
+  [data-lang="en"]{ display:none; }
+  body.lang-en [data-lang="tr"]{ display:none; }
+  body.lang-en [data-lang="en"]{ display:inline; }
+  body.lang-en .card-text [data-lang="en"]{ display:block; }
+  body.lang-en .card-text [data-lang="tr"]{ display:none; }
+  .card-text [data-lang="tr"]{ display:block; }
+
+</style>
+</head>
+<body>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-tr" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div class="top-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3v18l7-5 7 5V3z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="logo-badge">
+    <div class="logo-mark">JF</div>
+  </div>
+
+  <h1>Food <span class="amp">&amp;</span> Juice</h1>
+  <div class="tagline">
+    <span data-lang="tr">FOOD · JUICE · MORE</span>
+    <span data-lang="en">FOOD · JUICE · MORE</span>
+  </div>
+
+  <div class="divider2"></div>
+
+  <div class="thanks">
+    <span data-lang="tr">Bizi ziyaret ettiğiniz için teşekkür ederiz ♡</span>
+    <span data-lang="en">Thank you for visiting us ♡</span>
+  </div>
+
+  <div class="card-stack">
+
+    <a class="card" href="https://maps.app.goo.gl/8yhhTvki66XQqjwK6?g_st=ic" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01z"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">
+          <span data-lang="tr">Google Yorumu Bırak</span>
+          <span data-lang="en">Leave a Google Review</span>
+        </div>
+        <div class="card-sub">
+          <span data-lang="tr">Bir dakikanızı alır</span>
+          <span data-lang="en">Takes just a minute</span>
+        </div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/jffoodandjuice" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">
+          <span data-lang="tr">Instagram'da Takip Et</span>
+          <span data-lang="en">Follow us on Instagram</span>
+        </div>
+        <div class="card-sub">
+          <span data-lang="tr">Kamera arkası ve fırsatlar</span>
+          <span data-lang="en">Behind the scenes and offers</span>
+        </div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <span data-lang="tr">JF FOOD AND JUICE</span>
+    <span data-lang="en">JF FOOD AND JUICE</span>
+  </div>
+
+<script>
+  function setLang(lang){
+    document.getElementById('btn-tr').classList.toggle('active', lang==='tr');
+    document.getElementById('btn-en').classList.toggle('active', lang==='en');
+    document.body.classList.toggle('lang-en', lang==='en');
+    document.documentElement.lang = lang;
+  }
+</script>
+
+</body>
+</html>
